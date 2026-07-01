@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Someone Has a Question ❤️</title>
+
+<style>
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:Arial,sans-serif;
+
+}
+
+body{
+
+    background:linear-gradient(135deg,#ff9ec4,#ffd6e8);
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+}
+
+.card{
+
+    width:90%;
+
+    max-width:500px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+}
+
+h1{
+
+    color:#ff4f8b;
+
+}
+
+p{
+
+    margin:20px 0;
+
+    font-size:20px;
+
+}
+
+button{
+
+    padding:12px 28px;
+
+    font-size:18px;
+
+    border:none;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    margin:10px;
+
+}
+
+#yes{
+
+    background:#ff4f8b;
+
+    color:white;
+
+}
+
+#no{
+
+    background:#777;
+
+    color:white;
+
+    position:relative;
+
+}
+
+#page2,#page3,#page4{
+
+    display:none;
+
+}
+
+select,input{
+
+    width:100%;
+
+    padding:10px;
+
+    margin:12px 0;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+
+}
+
+.next{
+
+    background:#ff4f8b;
+
+    color:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="page1">
+
+<h1>Hi ❤️</h1>
+
+<p>I have something important to ask you...</p>
+
+<button class="next" onclick="next1()">Start</button>
+
+</div>
+
+<div id="page2">
+
+<h1>Will you go on a date with me? ❤️</h1>
+
+<button id="yes" onclick="next2()">YES ❤️</button>
+
+<button id="no">NO 😅</button>
+
+</div>
+
+<div id="page3">
+
+<h1>Yay!! 🥰</h1>
+
+<p>Choose a date.</p>
+
+<input type="date" id="date">
+
+<input type="time" id="time">
+
+<button class="next" onclick="next3()">Next</button>
+
+</div>
+
+<div id="page4">
+
+<h1>What should we eat? 🍽️</h1>
+
+<select id="food">
+
+<option>🍕 Pizza</option>
+
+<option>🍝 Spaghetti</option>
+
+<option>🍣 Sushi</option>
+
+<option>🥩 Fine Dining</option>
+
+<option>🍔 Burger</option>
+
+<option>☕ Coffee</option>
+
+<option>🎬 Movie + Dinner</option>
+
+<option>❤️ Surprise Me</option>
+
+</select>
+
+<button class="next" onclick="finish()">Finish</button>
+
+</div>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",function(){
+
+no.style.position="absolute";
+
+no.style.left=Math.random()*70+"%";
+
+no.style.top=Math.random()*70+"%";
+
+});
+
+function next1(){
+
+document.getElementById("page1").style.display="none";
+
+document.getElementById("page2").style.display="block";
+
+}
+
+function next2(){
+
+document.getElementById("page2").style.display="none";
+
+document.getElementById("page3").style.display="block";
+
+}
+
+function next3(){
+
+document.getElementById("page3").style.display="none";
+
+document.getElementById("page4").style.display="block";
+
+}
+
+function finish(){
+
+let d=document.getElementById("date").value;
+
+let t=document.getElementById("time").value;
+
+let f=document.getElementById("food").value;
+
+alert("❤️ It's a date!\n\nDate: "+d+"\nTime: "+t+"\nPlan: "+f+"\n\nI can't wait to see you ❤️");
+
+}
+
+</script>
+
+</body>
+
+</html>
